@@ -1,0 +1,27 @@
+[package]
+name = "bunkerli-keep-api"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "bunkerli_keep_api"
+crate-type = ["lib", "staticlib", "cdylib"]
+
+[dependencies]
+log = "0.4"
+bunkerli-api = { path = "../bunkerli-api" }
+bunkerli-store = { path = "../bunkerli-store" }
+bunkerli-app = { path = "../bunkerli-app" }
+bunkerli-keep = { path = "../bunkerli-keep" }
+bunkerli-client = { path = "../bunkerli-client" }
+bunkerli-core = { path = "../bunkerli-core" }
+bunkerli-crypto = { path = "../bunkerli-crypto" }
+uniffi = "=0.31.0"
+thiserror = "2"
+
+[dev-dependencies]
+serde_json = "1"
+tempfile = "3"
+tokio = { version = "1", default-features = false, features = ["rt", "rt-multi-thread", "macros", "sync", "time"] }

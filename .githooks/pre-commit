@@ -1,0 +1,5 @@
+#!/bin/sh
+# Refuses a commit whose staged changes hold a secret (gitleaks with .gitleaks.toml). Turned on per
+# clone with `git config core.hooksPath .githooks`; scripts/export-public.sh does it for its exports.
+command -v gitleaks >/dev/null || { echo 'gitleaks is not installed, so the commit is not checked for secrets' >&2; exit 1; }
+exec gitleaks git --pre-commit --staged --redact --no-banner --log-level warn --config "$(git rev-parse --show-toplevel)/.gitleaks.toml"

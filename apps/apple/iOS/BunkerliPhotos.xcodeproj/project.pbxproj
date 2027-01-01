@@ -1,0 +1,479 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000001 /* BunkerliPhotosApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* BunkerliPhotosApp.swift */; };
+		A10000000000000000000002 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* Assets.xcassets */; };
+		A10000000000000000000004 /* BunkerliPhotosUI in Frameworks */ = {isa = PBXBuildFile; productRef = A90000000000000000000001 /* BunkerliPhotosUI */; };
+		A1000000000000000000000A /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000A /* AppIcon.icon */; };
+		A1000000000000000000000C /* THIRD_PARTY_NOTICES.md in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000C /* THIRD_PARTY_NOTICES.md */; };
+		A1000000000000000000000D /* licenses in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000D /* licenses */; };
+		A10000000000000000000101 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000101 /* main.swift */; };
+		A10000000000000000000102 /* BunkerliPhotosUI in Frameworks */ = {isa = PBXBuildFile; productRef = A90000000000000000000101 /* BunkerliPhotosUI */; };
+		A10000000000000000000103 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000A /* AppIcon.icon */; };
+		A10000000000000000000104 /* THIRD_PARTY_NOTICES.md in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000C /* THIRD_PARTY_NOTICES.md */; };
+		A10000000000000000000105 /* licenses in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000D /* licenses */; };
+		A10000000000000000000106 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* Assets.xcassets */; };
+		A10000000000000000000201 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000201 /* PrivacyInfo.xcprivacy */; };
+		A10000000000000000000202 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000201 /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A20000000000000000000001 /* BunkerliPhotosApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BunkerliPhotosApp.swift; sourceTree = "<group>"; };
+		A20000000000000000000002 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A20000000000000000000003 /* face_recognition_sface_2021dec.onnx */ = {isa = PBXFileReference; lastKnownFileType = file; name = face_recognition_sface_2021dec.onnx; path = ../../../models/face_recognition_sface_2021dec.onnx; sourceTree = SOURCE_ROOT; };
+		A20000000000000000000004 /* Bunkerli Photos.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Bunkerli Photos.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000000000000000000009 /* semantic */ = {isa = PBXFileReference; lastKnownFileType = folder; name = semantic; path = ../../../models/semantic; sourceTree = SOURCE_ROOT; };
+		A2000000000000000000000A /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = SOURCE_ROOT; };
+		A2000000000000000000000B /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Signing.xcconfig; path = ../Signing.xcconfig; sourceTree = SOURCE_ROOT; };
+		A2000000000000000000000C /* THIRD_PARTY_NOTICES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = THIRD_PARTY_NOTICES.md; path = ../../../THIRD_PARTY_NOTICES.md; sourceTree = SOURCE_ROOT; };
+		A2000000000000000000000D /* licenses */ = {isa = PBXFileReference; lastKnownFileType = folder; name = licenses; path = ../../../licenses; sourceTree = SOURCE_ROOT; };
+		A20000000000000000000101 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = main.swift; path = ../Sources/BunkerliPhotos/main.swift; sourceTree = SOURCE_ROOT; };
+		A20000000000000000000102 /* Bunkerli Photos.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Bunkerli Photos.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000000000000000000103 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A20000000000000000000104 /* BunkerliPhotosMac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = BunkerliPhotosMac.entitlements; sourceTree = "<group>"; };
+		A20000000000000000000201 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A30000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000004 /* BunkerliPhotosUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A30000000000000000000101 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000102 /* BunkerliPhotosUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A40000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				A2000000000000000000000B /* Signing.xcconfig */,
+				A20000000000000000000201 /* PrivacyInfo.xcprivacy */,
+				A40000000000000000000002 /* App */,
+				A40000000000000000000101 /* Mac */,
+				A40000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A40000000000000000000002 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000001 /* BunkerliPhotosApp.swift */,
+				A20000000000000000000002 /* Assets.xcassets */,
+				A2000000000000000000000A /* AppIcon.icon */,
+				A20000000000000000000003 /* face_recognition_sface_2021dec.onnx */,
+				A20000000000000000000009 /* semantic */,
+				A2000000000000000000000C /* THIRD_PARTY_NOTICES.md */,
+				A2000000000000000000000D /* licenses */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000004 /* Bunkerli Photos.app */,
+				A20000000000000000000102 /* Bunkerli Photos.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000101 /* Mac */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000101 /* main.swift */,
+				A20000000000000000000103 /* Info.plist */,
+				A20000000000000000000104 /* BunkerliPhotosMac.entitlements */,
+			);
+			path = Mac;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A50000000000000000000001 /* BunkerliPhotos */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A70000000000000000000002 /* Build configuration list for PBXNativeTarget "BunkerliPhotos" */;
+			buildPhases = (
+				A60000000000000000000001 /* Sources */,
+				A30000000000000000000001 /* Frameworks */,
+				A60000000000000000000002 /* Resources */,
+				A60000000000000000000003 /* Models */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BunkerliPhotos;
+			packageProductDependencies = (
+				A90000000000000000000001 /* BunkerliPhotosUI */,
+			);
+			productName = BunkerliPhotos;
+			productReference = A20000000000000000000004 /* Bunkerli Photos.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A50000000000000000000101 /* BunkerliPhotos Mac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A70000000000000000000102 /* Build configuration list for PBXNativeTarget "BunkerliPhotos Mac" */;
+			buildPhases = (
+				A60000000000000000000101 /* Sources */,
+				A30000000000000000000101 /* Frameworks */,
+				A60000000000000000000102 /* Resources */,
+				A60000000000000000000103 /* Models */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "BunkerliPhotos Mac";
+			packageProductDependencies = (
+				A90000000000000000000101 /* BunkerliPhotosUI */,
+			);
+			productName = BunkerliPhotos;
+			productReference = A20000000000000000000102 /* Bunkerli Photos.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A80000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+			};
+			buildConfigurationList = A70000000000000000000001 /* Build configuration list for PBXProject "BunkerliPhotos" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A40000000000000000000001;
+			packageReferences = (
+				A90000000000000000000002 /* XCLocalSwiftPackageReference ".." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A40000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A50000000000000000000001 /* BunkerliPhotos */,
+				A50000000000000000000101 /* BunkerliPhotos Mac */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A60000000000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000201 /* PrivacyInfo.xcprivacy in Resources */,
+				A10000000000000000000002 /* Assets.xcassets in Resources */,
+				A1000000000000000000000A /* AppIcon.icon in Resources */,
+				A1000000000000000000000C /* THIRD_PARTY_NOTICES.md in Resources */,
+				A1000000000000000000000D /* licenses in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A60000000000000000000102 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000202 /* PrivacyInfo.xcprivacy in Resources */,
+				A10000000000000000000106 /* Assets.xcassets in Resources */,
+				A10000000000000000000103 /* AppIcon.icon in Resources */,
+				A10000000000000000000104 /* THIRD_PARTY_NOTICES.md in Resources */,
+				A10000000000000000000105 /* licenses in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		A60000000000000000000003 /* Models */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = Models;
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# The face model and the photo search models, only in builds that carry them (BUNKERLI_FACE_RECOGNITION,\n# BUNKERLI_SEMANTIC_SEARCH in Local.xcconfig; BuildFlags.swift).\nset -e\nDEST=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH\"\nMODELS=\"$SRCROOT/../../../models\"\non() { case \"$1\" in YES|yes|true|1) return 0 ;; esac; return 1; }\nrm -rf \"$DEST/face_recognition_sface_2021dec.onnx\" \"$DEST/semantic\"\n! on \"$BUNKERLI_FACE_RECOGNITION\" || cp \"$MODELS/face_recognition_sface_2021dec.onnx\" \"$DEST/\"\n! on \"$BUNKERLI_SEMANTIC_SEARCH\" || cp -R \"$MODELS/semantic\" \"$DEST/semantic\"\n";
+		};
+		A60000000000000000000103 /* Models */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = Models;
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# The face model and the photo search models, only in builds that carry them (BUNKERLI_FACE_RECOGNITION,\n# BUNKERLI_SEMANTIC_SEARCH in Local.xcconfig; BuildFlags.swift).\nset -e\nDEST=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH\"\nMODELS=\"$SRCROOT/../../../models\"\non() { case \"$1\" in YES|yes|true|1) return 0 ;; esac; return 1; }\nrm -rf \"$DEST/face_recognition_sface_2021dec.onnx\" \"$DEST/semantic\"\n! on \"$BUNKERLI_FACE_RECOGNITION\" || cp \"$MODELS/face_recognition_sface_2021dec.onnx\" \"$DEST/\"\n! on \"$BUNKERLI_SEMANTIC_SEARCH\" || cp -R \"$MODELS/semantic\" \"$DEST/semantic\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A60000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000001 /* BunkerliPhotosApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A60000000000000000000101 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000101 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A70000000000000000000011 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A2000000000000000000000B /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A70000000000000000000012 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A2000000000000000000000B /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A70000000000000000000021 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/BunkerliPhotos.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bunkerli Photos";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.photography";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Bunkerli Photos uses Face ID to open the Hidden library.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Bunkerli Photos connects to a server on your local network when you choose one.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Bunkerli Photos can upload new photos and videos from your device's library, encrypted, to the server you choose, if you turn that on in Settings.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bunkerli.photos;
+				PRODUCT_NAME = "Bunkerli Photos";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A70000000000000000000022 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/BunkerliPhotos.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bunkerli Photos";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.photography";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Bunkerli Photos uses Face ID to open the Hidden library.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Bunkerli Photos connects to a server on your local network when you choose one.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Bunkerli Photos can upload new photos and videos from your device's library, encrypted, to the server you choose, if you turn that on in Settings.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bunkerli.photos;
+				PRODUCT_NAME = "Bunkerli Photos";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A70000000000000000000121 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Mac/BunkerliPhotosMac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Mac/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bunkerli Photos";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.photography";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bunkerli.photos;
+				PRODUCT_NAME = "Bunkerli Photos";
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A70000000000000000000122 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Mac/BunkerliPhotosMac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Mac/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bunkerli Photos";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.photography";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bunkerli.photos;
+				PRODUCT_NAME = "Bunkerli Photos";
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A70000000000000000000001 /* Build configuration list for PBXProject "BunkerliPhotos" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A70000000000000000000011 /* Debug */,
+				A70000000000000000000012 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A70000000000000000000002 /* Build configuration list for PBXNativeTarget "BunkerliPhotos" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A70000000000000000000021 /* Debug */,
+				A70000000000000000000022 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A70000000000000000000102 /* Build configuration list for PBXNativeTarget "BunkerliPhotos Mac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A70000000000000000000121 /* Debug */,
+				A70000000000000000000122 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A90000000000000000000002 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A90000000000000000000001 /* BunkerliPhotosUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BunkerliPhotosUI;
+		};
+		A90000000000000000000101 /* BunkerliPhotosUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BunkerliPhotosUI;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A80000000000000000000001 /* Project object */;
+}

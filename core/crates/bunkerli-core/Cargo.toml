@@ -1,0 +1,48 @@
+[package]
+name = "bunkerli-core"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "bunkerli_core"
+crate-type = ["rlib", "staticlib", "cdylib"]
+
+[dependencies]
+bunkerli-crypto = { path = "../bunkerli-crypto", features = ["rusqlite"] }
+bunkerli-wire = { path = "../bunkerli-wire" }
+argon2 = { version = "0.5", default-features = false, features = ["alloc"] }
+blake3 = "1"
+chacha20poly1305 = { version = "0.10", default-features = false, features = ["alloc"] }
+hex = "0.4"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+log = { version = "0.4", features = ["std"] }
+hkdf = "0.12"
+hmac = "0.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+unicode-normalization = "0.1"
+quick-xml = "0.42"
+
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+rand = "0.9"
+zstd = { version = "0.13", default-features = false }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "http2", "stream"] }
+tokio = { version = "1", default-features = false, features = ["rt-multi-thread", "time", "net", "sync"] }
+rusqlite = { version = "0.41.1", features = ["bundled"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+ruzstd = { version = "0.9.1", default-features = false, features = ["std"] }
+wasm-bindgen = "0.2.129"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["XmlHttpRequest", "XmlHttpRequestResponseType", "WorkerGlobalScope", "Performance"] }
+tokio = { version = "1", default-features = false, features = ["rt", "sync", "macros"] }
+
+[dev-dependencies]
+bunkerli-client = { path = "../bunkerli-client" }
+tempfile = "3"

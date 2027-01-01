@@ -1,0 +1,11 @@
+# Files the build needs that are not in git (scripts/fetch-assets.sh): sha256, where it goes, where it
+# comes from, and the build setting that asks for it (- for every build). A URL is the publisher's own
+# copy; `geonames` is built from GeoNames' daily dump by scripts/prepare-gazetteer.py, so it has no
+# fixed sha256; `prepare` is made from the publisher's copy by scripts/prepare-semantic-model.py.
+# No release of ours holds any of them, and the models are fetched only for builds that turn their
+# setting on.
+-  core/crates/bunkerli-photos/assets/gazetteer/cities.bin  geonames  -
+0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79  models/face_recognition_sface_2021dec.onnx  https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_recognition_sface/face_recognition_sface_2021dec.onnx  BUNKERLI_FACE_RECOGNITION
+bbf8426b0e548881dcfd9257030dd6139fceeeb4808994968b882ecc3ada291f  models/semantic/image.onnx  prepare  BUNKERLI_SEMANTIC_SEARCH
+3e14f8c7d0dc646c2fa61ce3192a33926b4390604f26187d01d30d78aa0f68df  models/semantic/text.onnx  prepare  BUNKERLI_SEMANTIC_SEARCH
+6d9109cc838977f3ca94a379eec36aecc7c807e1785cd729660ca2fc0171fb35  models/semantic/tokenizer.json  prepare  BUNKERLI_SEMANTIC_SEARCH

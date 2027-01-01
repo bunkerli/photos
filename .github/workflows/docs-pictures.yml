@@ -1,0 +1,68 @@
+name: Docs pictures
+
+# Takes the screenshots on docs/features.md (tests/ui/showcase) on a Mac runner, by hand only.
+# Download the docs-pictures artifact into build/showcase, look at them, then run
+# scripts/docs-images.sh.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_VERSION: "1.94.0"
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  pictures:
+    name: Pictures
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      IOS_DEVICE: iPhone 17 Pro
+      IOS_VERSION: "26.2"
+      REPORTER: spec
+      XCODEBUILD_FLAGS: CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER=
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/assets
+      - run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal --target aarch64-apple-darwin,aarch64-apple-ios-sim
+          rustup default "$RUST_VERSION"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            core
+            backend/bunkerli-server
+          shared-key: apple
+          save-if: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/ui/package-lock.json
+      - name: Node packages
+        working-directory: tests/ui
+        run: npm ci
+      - name: Photos
+        env:
+          PHOTOS: "90"
+        run: tests/ui/run.sh ios showcase/photos.test.mjs
+      - name: Files
+        if: ${{ !cancelled() }}
+        env:
+          APP_DIR: apps/apple/Keep
+        run: tests/ui/run.sh ios showcase/files.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: docs-pictures
+          path: |
+            build/showcase
+            build/e2e-logs
+            tests/ui/.appium/*.log

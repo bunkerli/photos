@@ -1,0 +1,3 @@
+#include "../../Flutter/Flutter-Debug.xcconfig"
+#include "Warnings.xcconfig"
+OTHER_LDFLAGS = $(inherited) -force_load "$(PROJECT_DIR)/../../../core/target/aarch64-apple-darwin/dev-run/libbunkerli_dart.a" -Wl,-export_dynamic -framework SystemConfiguration -framework Security -framework CoreFoundation -framework Foundation -framework CoreML -lc++

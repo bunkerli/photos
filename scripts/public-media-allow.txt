@@ -1,0 +1,3 @@
+# Media that scripts/check-public.sh lets carry camera, author or location tags: synthetic
+# fixtures whose tags are made up. Paths relative to the repository root.
+test-assets/kitchen-sink.jpg

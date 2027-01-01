@@ -1,0 +1,53 @@
+[package]
+name = "bunkerli-photos"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "bunkerli_photos"
+
+[dependencies]
+bunkerli-app = { path = "../bunkerli-app" }
+bunkerli-core = { path = "../bunkerli-core" }
+bunkerli-wire = { path = "../bunkerli-wire" }
+bunkerli-store = { path = "../bunkerli-store" }
+bunkerli-client = { path = "../bunkerli-client" }
+bunkerli-crypto = { path = "../bunkerli-crypto" }
+hex = "0.4"
+sha1 = "0.10"
+sha2 = "0.10"
+base64 = "0.22"
+rusqlite = { version = "0.41.1", features = ["bundled"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "gif", "webp", "bmp"] }
+kamadak-exif = "0.6"
+log = "0.4"
+quick-xml = "0.42"
+fancy-regex = "0.14"
+unicode-normalization = "0.1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+flate2 = "1"
+crc32fast = "1"
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", default-features = false, features = ["rt", "sync", "time", "macros"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "http2", "stream"] }
+tokio = { version = "1", default-features = false, features = ["rt", "rt-multi-thread", "sync", "time", "macros"] }
+
+# ONNX Runtime: Android loads the AAR's libonnxruntime.so at run time; elsewhere it is linked
+# statically from ORT_LIB_LOCATION (a folder holding libonnxruntime.a).
+[target.'cfg(any(target_os = "android", target_os = "linux", target_os = "windows"))'.dependencies]
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "load-dynamic"], optional = true }
+
+[target.'cfg(not(any(target_os = "android", target_os = "linux", target_os = "windows")))'.dependencies]
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std"], optional = true }
+
+[dev-dependencies]
+tempfile = "3"
+
+[features]
+# Runs the search model in the core (`semantic_onnx`), loading ONNX Runtime at run time.
+onnx = ["dep:ort"]

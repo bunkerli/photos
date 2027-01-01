@@ -1,0 +1,14 @@
+disallowed-methods = [
+    { path = "reqwest::get", reason = "requests to a Bunkerli server are bunkerli_wire::Wire values (bunkerli_wire::reqwest_builder); anything else needs #[bunkerli_wire::exempt(\"why\")]" },
+    { path = "reqwest::Client::get", reason = "requests to a Bunkerli server are bunkerli_wire::Wire values (bunkerli_wire::reqwest_builder); anything else needs #[bunkerli_wire::exempt(\"why\")]" },
+    { path = "reqwest::Client::post", reason = "requests to a Bunkerli server are bunkerli_wire::Wire values (bunkerli_wire::reqwest_builder); anything else needs #[bunkerli_wire::exempt(\"why\")]" },
+    { path = "reqwest::Client::put", reason = "requests to a Bunkerli server are bunkerli_wire::Wire values (bunkerli_wire::reqwest_builder); anything else needs #[bunkerli_wire::exempt(\"why\")]" },
+    { path = "reqwest::Client::patch", reason = "requests to a Bunkerli server are bunkerli_wire::Wire values (bunkerli_wire::reqwest_builder); anything else needs #[bunkerli_wire::exempt(\"why\")]" },
+    { path = "reqwest::Client::delete", reason = "requests to a Bunkerli server are bunkerli_wire::Wire values (bunkerli_wire::reqwest_builder); anything else needs #[bunkerli_wire::exempt(\"why\")]" },
+    { path = "reqwest::Client::head", reason = "requests to a Bunkerli server are bunkerli_wire::Wire values (bunkerli_wire::reqwest_builder); anything else needs #[bunkerli_wire::exempt(\"why\")]" },
+    { path = "reqwest::Client::request", reason = "requests to a Bunkerli server are bunkerli_wire::Wire values (bunkerli_wire::reqwest_builder); anything else needs #[bunkerli_wire::exempt(\"why\")]" },
+    { path = "reqwest::Client::execute", reason = "requests to a Bunkerli server are bunkerli_wire::Wire values (bunkerli_wire::reqwest_builder); anything else needs #[bunkerli_wire::exempt(\"why\")]" },
+    { path = "reqwest::RequestBuilder::body", reason = "a request's data is the fields of a bunkerli_wire::Wire value, each with its class" },
+    { path = "reqwest::RequestBuilder::form", reason = "a request's data is the fields of a bunkerli_wire::Wire value, each with its class" },
+    { path = "reqwest::RequestBuilder::query", reason = "a request's data is the fields of a bunkerli_wire::Wire value, each with its class" },
+]

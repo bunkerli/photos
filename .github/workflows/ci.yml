@@ -1,0 +1,630 @@
+name: CI
+
+# Every test of the repository, then the report (features.md "CI report"): the Report job turns the
+# run into one summary grouped by category, as the run's job summary and as a pull request comment
+# it keeps up to date, with every screenshot, and the capture and diff of those that failed.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Nightly, for the end-to-end flows (photos-e2e), which pull requests run only when the apps change.
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+    inputs:
+      record_goldens:
+        description: Record every snapshot on the runner and upload them as the runner-goldens artifact (features.md "Native screenshot tests")
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_VERSION: "1.94.0"
+
+# `shell: bash` runs every step with -o pipefail (GitHub's default is `bash -e`), so a failing
+# `cargo test … | tee` fails its step instead of taking tee's status.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  changes:
+    name: Changes
+    runs-on: ubuntu-latest
+    outputs:
+      apple: ${{ steps.paths.outputs.apple }}
+      flutter: ${{ steps.paths.outputs.flutter }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: paths
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          apple=true flutter=true
+          if [[ $EVENT != workflow_dispatch && -n $BASE && ! $BASE =~ ^0+$ ]] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            changed=$(git diff --name-only "$BASE" HEAD)
+            shared='core/|backend/bunkerli-server/|tests/ui/|\.github/|scripts/(assets\.txt|fetch-assets\.sh|prepare-(semantic-model|gazetteer)\.py|snapshot_fixture\.py|test-server\.sh|screenshot-report\.py)$'
+            grep -E "^(apps/apple/|$shared)" <<<"$changed" >/dev/null || apple=false
+            grep -E "^(apps/flutter/|apps/apple/Package\.(swift|resolved)$|$shared)" <<<"$changed" >/dev/null || flutter=false
+          fi
+          echo "apple=$apple" >>"$GITHUB_OUTPUT"
+          echo "flutter=$flutter" >>"$GITHUB_OUTPUT"
+
+  guard:
+    name: Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tools
+        id: tools
+        run: |
+          curl -fsSL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz | sudo tar -xz -C /usr/local/bin gitleaks
+          rustup toolchain install "$RUST_VERSION" --profile minimal && rustup default "$RUST_VERSION"
+      - id: install
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-about@0.9.2,cargo-deny@0.20.2
+      - name: Secrets
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: gitleaks git --redact --no-banner --config .gitleaks.toml .
+      - name: Third-party notices are current
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' && steps.install.outcome == 'success' }}
+        run: scripts/generate-licenses.sh --check
+      - name: Licences, bans and advisories
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' && steps.install.outcome == 'success' }}
+        working-directory: core
+        run: cargo deny check
+
+  # What the server is sent (features.md "Wire classes"): every request is a bunkerli_wire::Wire
+  # value whose fields each declare their class, nothing builds a request any other way outside an
+  # #[exempt("why")], and core/wire-manifest.md, the reviewed list of both, is current.
+  wire:
+    name: Wire classes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/assets
+      - run: rustup toolchain install "$RUST_VERSION" --profile minimal --component clippy && rustup default "$RUST_VERSION"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: core
+      - name: Requests are built only from Wire values
+        working-directory: core
+        run: cargo clippy --workspace --locked -- -A clippy::all -D clippy::disallowed_methods
+      - name: Every field has a class, and the manifest is current
+        working-directory: core
+        run: cargo test --locked -p bunkerli-wire
+
+  rust:
+    name: Rust core
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/assets
+      - run: rustup toolchain install "$RUST_VERSION" --profile minimal && rustup default "$RUST_VERSION"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: core
+      - name: Tests
+        working-directory: core
+        run: |
+          mkdir -p ../build/ci
+          cargo metadata --no-deps --format-version 1 --locked >../build/ci/rust-metadata.json
+          cargo test --workspace --locked --no-fail-fast 2>&1 | tee ../build/ci/rust.log
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: ci-rust
+          path: build/ci
+          if-no-files-found: ignore
+
+  coverage:
+    name: Coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/assets
+      - run: rustup toolchain install "$RUST_VERSION" --profile minimal --component llvm-tools-preview && rustup default "$RUST_VERSION"
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-llvm-cov@0.9.1
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            core
+            backend/bunkerli-server
+      # The S3 mirror test (core/crates/bunkerli-app/tests/mirror_s3_live.rs) writes to this store.
+      - name: S3 store
+        run: |
+          mkdir -p "$RUNNER_TEMP/s3"
+          docker run -d --name s3 -p 9000:9000 -v "$RUNNER_TEMP/s3:/data" versity/versitygw:v1.12.0 \
+            --access test-access --secret test-secret --port :9000 posix /data
+          for _ in $(seq 30); do
+            curl -sf --aws-sigv4 aws:amz:us-east-1:s3 --user test-access:test-secret -X PUT http://127.0.0.1:9000/bunkerli && exit 0
+            sleep 1
+          done
+          docker logs s3
+          exit 1
+      - name: Rust core line coverage
+        env:
+          BUNKERLI_TEST_S3: http://127.0.0.1:9000
+          BUNKERLI_TEST_S3_KEY: test-access
+          BUNKERLI_TEST_S3_SECRET: test-secret
+        run: |
+          mkdir -p build/ci
+          cargo metadata --no-deps --format-version 1 --locked --manifest-path core/Cargo.toml >build/ci/coverage-metadata.json
+          scripts/coverage.sh 2>&1 | tee build/ci/coverage.log
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: ci-coverage
+          path: build/ci
+          if-no-files-found: ignore
+
+  server:
+    name: Server
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install "$RUST_VERSION" --profile minimal && rustup default "$RUST_VERSION"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: backend/bunkerli-server
+      - name: Tests
+        working-directory: backend/bunkerli-server
+        run: |
+          mkdir -p ../../build/ci
+          cargo metadata --no-deps --format-version 1 --locked >../../build/ci/server-metadata.json
+          cargo test --locked --no-fail-fast 2>&1 | tee ../../build/ci/server.log
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: ci-server
+          path: build/ci
+          if-no-files-found: ignore
+
+  selfhost:
+    name: Self-hosting
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/assets
+      - run: rustup toolchain install "$RUST_VERSION" --profile minimal && rustup default "$RUST_VERSION"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: core
+      - name: Smoke test
+        run: |
+          mkdir -p build/ci
+          SMOKE_LOG=build/ci/selfhost-server.log scripts/selfhost-smoke.sh
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: ci-selfhost
+          path: build/ci
+          if-no-files-found: ignore
+
+  photos:
+    name: Apple build
+    needs: changes
+    if: needs.changes.outputs.apple == 'true'
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/assets
+      - run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal --target aarch64-apple-darwin,aarch64-apple-ios-sim
+          rustup default "$RUST_VERSION"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: core
+          shared-key: apple
+      - name: Rust core for macOS and the iOS simulator
+        run: apps/apple/build_kit.sh --sim
+      - name: Bunkerli Photos for macOS
+        working-directory: apps/apple
+        run: swift build --product BunkerliPhotos
+      - name: Swift logic tests
+        working-directory: apps/apple
+        run: swift test
+      - name: Bunkerli Photos for the iOS simulator
+        run: xcodebuild -quiet -project apps/apple/iOS/BunkerliPhotos.xcodeproj -scheme "BunkerliPhotos App" -destination "generic/platform=iOS Simulator" ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build
+      - name: Drive's Rust core for macOS and the iOS simulator
+        run: apps/apple/Keep/build_kit.sh --sim
+      - name: Bunkerli Drive for macOS
+        working-directory: apps/apple/Keep
+        run: swift build --product BunkerliDrive
+      - name: Bunkerli Drive for the iOS simulator
+        run: xcodebuild -quiet -project apps/apple/Keep/iOS/BunkerliDrive.xcodeproj -scheme "BunkerliDrive App" -destination "generic/platform=iOS Simulator" ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build
+
+  # The Photos screenshot (golden) tests: Appium + WebdriverIO (tests/ui/snapshots.sh; the XCUITest
+  # driver on the simulator; on macOS the app is launched in the background and captures itself),
+  # against a seeded throwaway server behind scripts/snapshot_fixture.py (mock data only; started
+  # and stopped inside the step). The goldens for this runner live in
+  # tests/ui/goldens/ios-$IOS_VERSION-<device>/ and macos-26/; record them with the record_goldens
+  # input and commit the artifact's files.
+  photos-snapshots:
+    name: Screenshots
+    needs: changes
+    if: needs.changes.outputs.apple == 'true'
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      IOS_DEVICE: iPhone 17 Pro
+      IOS_VERSION: "26.2"
+      # The tests cover every feature, so they build with face recognition and photo search, which
+      # a build from GitHub leaves out (apps/apple/Local.xcconfig.example). make_app.sh reads these
+      # from the environment; xcodebuild gets them in XCODEBUILD_FLAGS.
+      BUNKERLI_FACE_RECOGNITION: "YES"
+      BUNKERLI_SEMANTIC_SEARCH: "YES"
+      BUNKERLI_SHARE_LINKS: "YES"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/assets
+      - run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal --target aarch64-apple-darwin,aarch64-apple-ios-sim
+          rustup default "$RUST_VERSION"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            core
+            backend/bunkerli-server
+          shared-key: apple
+      # Restored here and saved after the tests whatever they found: a run that fails would otherwise
+      # not save it, and the next run would seed new photos at a new time, so the History screen
+      # (commit times, the photos shown) would never match its golden.
+      - name: Seeded server cache
+        id: seeded
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/Library/Caches/bunkerli-test-server
+          key: test-server-${{ hashFiles('core/crates/bunkerli-photos/src/seed.rs', 'core/crates/bunkerli-photos/src/seed/**', 'core/crates/bunkerli-photos/src/bin/bunkerli_seed.rs', 'scripts/test-server.sh', 'backend/bunkerli-server/Cargo.lock') }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/ui/package-lock.json
+      - name: Appium drivers cache
+        uses: actions/cache@v4
+        with:
+          path: tests/ui/.appium
+          key: appium-drivers-${{ hashFiles('tests/ui/package-lock.json', 'tests/ui/snapshots.sh') }}
+      - name: Node packages
+        working-directory: tests/ui
+        run: npm ci
+      - name: Screenshot tests
+        env:
+          SNAPSHOT_RECORD: ${{ inputs.record_goldens == true && 'all' || 'never' }}
+          # Signed ad hoc, not unsigned: an unsigned simulator app cannot use the Keychain, so the
+          # cold start's relaunch would find no saved session.
+          XCODEBUILD_FLAGS: CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= BUNKERLI_FACE_RECOGNITION=YES BUNKERLI_SEMANTIC_SEARCH=YES BUNKERLI_SHARE_LINKS=YES
+          REPORTER: spec
+          # The runner's simulator stalled for 519 to 544 ms on screens that take far less on a Mac.
+          STALL_LIMIT_MS: "750"
+        run: tests/ui/snapshots.sh all --app photos --device "$IOS_DEVICE" --os "$IOS_VERSION"
+      - name: Seed made
+        id: seed-made
+        if: always() && steps.seeded.outputs.cache-hit != 'true'
+        run: |
+          dir=~/Library/Caches/bunkerli-test-server
+          rm -rf "$dir"/*.tmp
+          if compgen -G "$dir/photos-*" >/dev/null; then echo "made=true" >>"$GITHUB_OUTPUT"; fi
+      - name: Save the seeded server
+        if: always() && steps.seed-made.outputs.made == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/Library/Caches/bunkerli-test-server
+          key: ${{ steps.seeded.outputs.cache-primary-key }}
+      - name: Report
+        if: always()
+        run: |
+          python3 scripts/screenshot-report.py
+          mkdir -p build/runner-goldens
+          for f in build/snapshot-results/*.json; do
+            [ -e "$f" ] || continue
+            env=$(basename "$f" .json)
+            if [ -d "tests/ui/goldens/$env" ]; then cp -R "tests/ui/goldens/$env" build/runner-goldens/; fi
+          done
+      - name: Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: snapshot-results
+          path: |
+            build/screenshot-report.html
+            build/snapshot-results
+            build/snapshot-failures
+            build/snapshot-logs
+            build/snapshot-fixture/*.log
+            build/appium.log
+            build/snapshot-build.log
+            tests/ui/goldens
+          if-no-files-found: ignore
+      - name: Goldens recorded on the runner
+        if: always() && inputs.record_goldens == true
+        uses: actions/upload-artifact@v4
+        with:
+          name: runner-goldens
+          path: build/runner-goldens
+
+  # The Flutter app (apps/flutter) on Linux, under a virtual display: the same screenshot tests as
+  # photos-snapshots, on the desktop Flutter build, captured by the app itself (lib/app/snapshot.dart)
+  # against tests/ui/goldens/flutter-linux/; record them with the record_goldens input, as for the
+  # other platforms. A Linux runner, so it does not wait for one of the few macOS runners.
+  flutter-snapshots:
+    name: Flutter screenshots (Linux)
+    needs: changes
+    if: needs.changes.outputs.flutter == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      FLUTTER_VERSION: "3.47.5"
+      ONNXRUNTIME_VERSION: "1.28.0"
+      # As in photos-snapshots: every feature on, which a build from GitHub is not (tool/models.sh).
+      BUNKERLI_FACE_RECOGNITION: "YES"
+      BUNKERLI_SEMANTIC_SEARCH: "YES"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/assets
+      - name: Linux packages
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev liblzma-dev libstdc++-12-dev xvfb fonts-dejavu-core dbus gnome-keyring libsecret-tools
+          tests/ui/with-keyring.sh true
+      - run: rustup toolchain install "$RUST_VERSION" --profile minimal && rustup default "$RUST_VERSION"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            core
+            backend/bunkerli-server
+            apps/flutter/rust
+          shared-key: flutter-linux
+          cache-on-failure: true
+      - name: Flutter SDK cache
+        id: flutter-sdk
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/flutter
+          key: flutter-sdk-${{ env.FLUTTER_VERSION }}-linux
+      - name: Flutter SDK
+        run: |
+          [ -x ~/flutter/bin/flutter ] || git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git ~/flutter
+          echo "$HOME/flutter/bin" >>"$GITHUB_PATH"
+          ~/flutter/bin/flutter --disable-analytics >/dev/null
+          ~/flutter/bin/flutter --version
+          ~/flutter/bin/flutter precache --linux
+      - name: Save the Flutter SDK
+        if: steps.flutter-sdk.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/flutter
+          key: flutter-sdk-${{ env.FLUTTER_VERSION }}-linux
+      - name: ONNX Runtime
+        run: |
+          curl -sfL "https://github.com/microsoft/onnxruntime/releases/download/v$ONNXRUNTIME_VERSION/onnxruntime-linux-x64-$ONNXRUNTIME_VERSION.tgz" | tar -xz -C "$RUNNER_TEMP"
+          echo "ORT_RUNTIME=$(ls "$RUNNER_TEMP/onnxruntime-linux-x64-$ONNXRUNTIME_VERSION/lib/libonnxruntime.so."*.*.* | head -1)" >>"$GITHUB_ENV"
+      - name: Seeded server cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/Library/Caches/bunkerli-test-server
+          key: test-server-${{ hashFiles('core/crates/bunkerli-photos/src/seed.rs', 'core/crates/bunkerli-photos/src/seed/**', 'core/crates/bunkerli-photos/src/bin/bunkerli_seed.rs', 'scripts/test-server.sh', 'backend/bunkerli-server/Cargo.lock') }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/ui/package-lock.json
+      - name: Node packages
+        working-directory: tests/ui
+        run: npm ci
+      - name: Screenshot tests
+        env:
+          SNAPSHOT_RECORD: ${{ inputs.record_goldens == true && 'all' || 'never' }}
+          REPORTER: spec
+          # The debug build draws without a GPU here: its first timeline took 493 ms of the usual 500.
+          STALL_LIMIT_MS: "1000"
+        run: xvfb-run -a -s "-screen 0 1920x1200x24" tests/ui/with-keyring.sh tests/ui/snapshots.sh flutter_linux --app photos
+      - name: Report
+        if: always()
+        run: |
+          python3 scripts/screenshot-report.py
+          mkdir -p build/runner-goldens
+          for f in build/snapshot-results/*.json; do
+            [ -e "$f" ] || continue
+            env=$(basename "$f" .json)
+            if [ -d "tests/ui/goldens/$env" ]; then cp -R "tests/ui/goldens/$env" build/runner-goldens/; fi
+          done
+      - name: Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flutter-snapshot-results
+          path: |
+            build/screenshot-report.html
+            build/snapshot-results
+            build/snapshot-failures
+            build/snapshot-logs
+            build/snapshot-fixture/*.log
+            build/snapshot-build.log
+            tests/ui/goldens/flutter-linux
+          if-no-files-found: ignore
+      - name: Goldens recorded on the runner
+        if: always() && inputs.record_goldens == true
+        uses: actions/upload-artifact@v4
+        with:
+          name: flutter-runner-goldens
+          path: build/runner-goldens
+
+  # What a person does in the iPhone app, end to end against the seeded test server
+  # (tests/ui/features, features.md "End-to-end tests"): on pull requests that touch the apps, and nightly.
+  photos-e2e:
+    name: End-to-end
+    needs: changes
+    if: needs.changes.outputs.apple == 'true' && github.event_name != 'push'
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      IOS_DEVICE: iPhone 17 Pro
+      IOS_VERSION: "26.2"
+      # The tests cover every feature, so they build with face recognition and photo search, which
+      # a build from GitHub leaves out (apps/apple/Local.xcconfig.example). make_app.sh reads these
+      # from the environment; xcodebuild gets them in XCODEBUILD_FLAGS.
+      BUNKERLI_FACE_RECOGNITION: "YES"
+      BUNKERLI_SEMANTIC_SEARCH: "YES"
+      BUNKERLI_SHARE_LINKS: "YES"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/assets
+      - run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal --target aarch64-apple-darwin,aarch64-apple-ios-sim
+          rustup default "$RUST_VERSION"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            core
+            backend/bunkerli-server
+          shared-key: apple
+          save-if: false
+      - name: Seeded server cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/Library/Caches/bunkerli-test-server
+          key: test-server-${{ hashFiles('core/crates/bunkerli-photos/src/seed.rs', 'core/crates/bunkerli-photos/src/seed/**', 'core/crates/bunkerli-photos/src/bin/bunkerli_seed.rs', 'scripts/test-server.sh', 'backend/bunkerli-server/Cargo.lock') }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/ui/package-lock.json
+      - name: Appium drivers cache
+        uses: actions/cache@v4
+        with:
+          path: tests/ui/.appium
+          key: appium-drivers-${{ hashFiles('tests/ui/package-lock.json', 'tests/ui/snapshots.sh') }}
+      - name: Node packages
+        working-directory: tests/ui
+        run: npm ci
+      - name: End-to-end tests
+        env:
+          XCODEBUILD_FLAGS: CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= BUNKERLI_FACE_RECOGNITION=YES BUNKERLI_SEMANTIC_SEARCH=YES BUNKERLI_SHARE_LINKS=YES
+          REPORTER: spec
+          JUNIT: ${{ github.workspace }}/build/ci/e2e.xml
+        run: mkdir -p build/ci && tests/ui/run.sh ios
+      - name: Drive end-to-end tests
+        if: ${{ !cancelled() }}
+        env:
+          XCODEBUILD_FLAGS: CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER=
+          REPORTER: spec
+          JUNIT: ${{ github.workspace }}/build/ci/e2e-keep.xml
+          APP_DIR: apps/apple/Keep
+        run: mkdir -p build/ci && tests/ui/run.sh ios
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: ci-e2e
+          path: |
+            build/ci/e2e.xml
+            build/ci/e2e-keep.xml
+            build/e2e-logs
+            tests/ui/.appium/*.log
+          if-no-files-found: ignore
+
+  # The run's report (scripts/ci/report.py): the job summary always; on a pull request from this
+  # repository, also one comment it keeps up to date, and the screenshots it shows on the ci-report
+  # branch (the newest 50 runs), which the comment links to. A pull request from a fork gets a
+  # read-only token, so it has the job summary only.
+  report:
+    name: Report
+    needs: [changes, guard, wire, rust, coverage, server, selfhost, photos, photos-snapshots, flutter-snapshots, photos-e2e]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      RUN: ${{ github.run_id }}-${{ github.run_attempt }}
+      PUBLISH: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          path: build/ci/artifacts
+          pattern: ci-*
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: snapshot-results
+          path: build/ci/artifacts/snapshot-results
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: flutter-snapshot-results
+          path: build/ci/artifacts/flutter-snapshot-results
+      - name: Jobs and steps of this run
+        run: |
+          mkdir -p build/ci
+          gh api --paginate "repos/$REPO/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}/jobs?per_page=100" --jq '.jobs[]' >build/ci/jobs.jsonl
+      - name: Report
+        run: |
+          base=
+          [[ $PUBLISH == true ]] && base="https://github.com/$REPO/blob/ci-report/runs/$RUN"
+          python3 scripts/ci/report.py --jobs build/ci/jobs.jsonl --artifacts build/ci/artifacts --out build/ci/report \
+            ${base:+--image-base "$base"} --run-url "https://github.com/$REPO/actions/runs/${{ github.run_id }}" \
+            --sha "${{ github.event.pull_request.head.sha || github.sha }}"
+          cat build/ci/report/summary.md >>"$GITHUB_STEP_SUMMARY"
+      - name: Screenshots for the comment
+        if: env.PUBLISH == 'true' && hashFiles('build/ci/report/images/**') != ''
+        run: |
+          images=$PWD/build/ci/report/images
+          work=$RUNNER_TEMP/ci-report
+          for attempt in 1 2 3; do
+            rm -rf "$work" && git init -q "$work" && cd "$work"
+            git remote add origin "https://x-access-token:$GH_TOKEN@github.com/$REPO.git"
+            lease=
+            if git fetch -q --depth 1 origin ci-report; then
+              git checkout -q FETCH_HEAD
+              lease=$(git rev-parse FETCH_HEAD)
+            fi
+            mkdir -p runs && rm -rf "runs/$RUN" && cp -R "$images" "runs/$RUN"
+            ls runs | sort -n | head -n -50 | while read -r old; do rm -rf "runs/$old"; done
+            git add -A runs
+            commit=$(GIT_AUTHOR_NAME="github-actions[bot]" GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com" \
+              GIT_COMMITTER_NAME="github-actions[bot]" GIT_COMMITTER_EMAIL="41898282+github-actions[bot]@users.noreply.github.com" \
+              git commit-tree "$(git write-tree)" -m "CI report screenshots (newest 50 runs)")
+            git push -q --force-with-lease="refs/heads/ci-report:$lease" origin "${commit}:refs/heads/ci-report" && exit 0
+            cd - >/dev/null
+          done
+          echo "::warning::Could not publish the screenshots to the ci-report branch"
+      - name: Pull request comment
+        if: env.PUBLISH == 'true'
+        run: |
+          ids=$(gh api --paginate "repos/$REPO/issues/$PR/comments?per_page=100" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- bunkerli-ci-report -->"))) | .id')
+          id=${ids%%$'\n'*}
+          if [[ -n $id ]]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$id" --input build/ci/report/comment.json >/dev/null
+          else
+            gh api -X POST "repos/$REPO/issues/$PR/comments" --input build/ci/report/comment.json >/dev/null
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-report
+          path: build/ci/report
+          if-no-files-found: ignore

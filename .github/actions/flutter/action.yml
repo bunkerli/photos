@@ -1,0 +1,25 @@
+name: Flutter
+description: Puts the Flutter SDK (the version apps/flutter is built with) on the PATH, cached per runner OS and architecture.
+inputs:
+  version:
+    description: Flutter release tag.
+    default: "3.47.5"
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache@v4
+      with:
+        path: ~/flutter
+        key: flutter-sdk-${{ inputs.version }}-${{ runner.os }}-${{ runner.arch }}
+    - shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+      run: |
+        [ -d ~/flutter/bin ] || git clone --depth 1 --branch "$VERSION" https://github.com/flutter/flutter.git ~/flutter
+        bin=$HOME/flutter/bin
+        [ "$RUNNER_OS" = Windows ] && bin=$(cygpath -w "$bin")
+        echo "$bin" >>"$GITHUB_PATH"
+    - shell: pwsh
+      run: |
+        flutter --disable-analytics | Out-Null
+        flutter --version

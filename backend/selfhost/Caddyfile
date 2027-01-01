@@ -1,0 +1,3 @@
+{$BUNKERLI_DOMAIN} {
+	reverse_proxy bunkerli:8080
+}

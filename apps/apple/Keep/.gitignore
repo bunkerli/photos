@@ -1,0 +1,4 @@
+# Built by build_kit.sh
+lib/
+Sources/BunkerliDriveKit/bunkerli_keep_api.swift
+Sources/bunkerli_keep_apiFFI/include/

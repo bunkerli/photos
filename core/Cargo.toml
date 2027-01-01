@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+license = "LicenseRef-PolyForm-Noncommercial-1.0.0"
+publish = false
+
+# On macOS any debug info keeps every crate's .o files in target/*/debug/deps for lldb, and cargo
+# never removes stale ones (85 GB once). Panic and assert locations are still reported without it.
+[profile.dev]
+debug = false
+
+[profile.release]
+opt-level = 3
+lto = "off"
+codegen-units = 1
+panic = "unwind"
+
+# For trying the apps (`build_kit.sh --dev-run`): optimised like release, but rebuilt incrementally and
+# across all cores, so a change to one crate takes seconds instead of minutes. Ship with release.
+[profile.dev-run]
+inherits = "release"
+incremental = true
+codegen-units = 16

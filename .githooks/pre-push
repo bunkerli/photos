@@ -1,0 +1,21 @@
+#!/bin/sh
+# Refuses a push unless scripts/check-public.sh passes on what is pushed: the files, every pushed
+# commit's author, committer and message, and secrets. The patterns are private; a clone made by
+# scripts/export-public.sh names them in `git config bunkerli.denyFile`. Turned on per clone with
+# `git config core.hooksPath .githooks`; a clone without bunkerli.denyFile pushes unchecked.
+deny=$(git config bunkerli.denyFile)
+[ -n "$deny" ] || exit 0
+[ -f "$deny" ] || { echo "pre-push: bunkerli.denyFile ($deny) is missing; not pushing unchecked" >&2; exit 1; }
+top=$(git rev-parse --show-toplevel)
+zero=0000000000000000000000000000000000000000
+status=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue
+  if [ "$(git rev-parse HEAD)" != "$local_sha" ]; then
+    echo "pre-push: $local_ref is not the checked-out commit; check out what you push" >&2
+    status=1
+    continue
+  fi
+  "$top/scripts/check-public.sh" --deny "$deny" --rev "$local_sha" "$top" || status=1
+done
+exit $status

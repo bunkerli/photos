@@ -1,0 +1,48 @@
+# What scripts/generate-licenses.sh cannot read from a lock file: the data the apps bundle and the
+# models a build can add (scripts/assets.txt) and the license of each Swift package in apps/apple/Package.resolved.
+# `text` names a file in licenses/texts/.
+
+[[asset]]
+name = "SFace face recognition model"
+files = "face_recognition_sface_2021dec.onnx"
+used-by = "Bunkerli Photos: grouping faces into people; only in builds made with face recognition on"
+license = "Apache-2.0"
+text = "Apache-2.0"
+source = "https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface"
+notice = "Not distributed with Bunkerli: such a build downloads it from the OpenCV Zoo, unchanged; contributed there under Apache-2.0 by the SFace author. SFace: Zhong et al., \"SFace: Sigmoid-Constrained Hypersphere Loss for Robust Face Recognition\", IEEE TIP 2021 (https://github.com/zhongyy/SFace). The SFace paper trains on CASIA-WebFace, VGGFace2 and MS-Celeb-1M, face datasets released for noncommercial research."
+
+[[asset]]
+name = "TinyCLIP ViT-8M/16 Text-3M (YFCC15M)"
+files = "semantic/image.onnx, semantic/text.onnx, semantic/tokenizer.json"
+used-by = "Bunkerli Photos: searching photos by description; only in builds made with photo search on"
+license = "MIT"
+text = "MIT"
+copyright = "Copyright (c) Microsoft Corporation."
+source = "https://huggingface.co/onnx-community/TinyCLIP-ViT-8M-16-Text-3M-YFCC15M-ONNX"
+notice = "Not distributed with Bunkerli: such a build downloads it from its publisher. From the ONNX export of Microsoft's TinyCLIP (https://github.com/microsoft/Cream/tree/main/TinyCLIP), split into image and text models by scripts/prepare-semantic-model.py. The weights were trained on YFCC15M, a subset of YFCC100M: Flickr photos under a mix of Creative Commons licenses, some of them noncommercial."
+
+[[asset]]
+name = "GeoNames cities15000"
+files = "core/crates/bunkerli-photos/assets/gazetteer/cities.bin"
+used-by = "Bunkerli Photos: place names for photos and trips"
+license = "CC-BY-4.0"
+text = "CC-BY-4.0"
+source = "https://www.geonames.org"
+notice = "Not in the repository: scripts/prepare-gazetteer.py downloads it from GeoNames when an app is built. The built apps contain data from GeoNames (https://www.geonames.org), licensed under CC BY 4.0. Changed: reduced to name, position, population, country and region, and packed into a binary table by scripts/prepare-gazetteer.py."
+
+[[asset]]
+name = "SQLite"
+files = "in libsqlite3-sys, bundled (server)"
+used-by = "Bunkerli server: accounts and usage database"
+license = "blessing (public domain)"
+source = "https://sqlite.org/copyright.html"
+notice = "SQLite is in the public domain."
+
+[swift.onnxruntime-swift-package-manager]
+# The pin these notes describe; generate-licenses.sh fails when Package.resolved moves on.
+version = "1.28.1"
+license = "MIT"
+text = "MIT"
+copyright = "Copyright (c) Microsoft Corporation."
+used-by = "Bunkerli Photos: running the face and search models"
+notice = "Ships the ONNX Runtime library 1.28.0 (MIT, Copyright (c) Microsoft Corporation), whose own third-party notices for that version are in licenses/onnxruntime-ThirdPartyNotices.txt."

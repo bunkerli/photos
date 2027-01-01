@@ -1,0 +1,3 @@
+// Signing for the Xcode projects: the team comes from Local.xcconfig (see Local.xcconfig.example).
+#include "Version.xcconfig"
+#include? "Local.xcconfig"

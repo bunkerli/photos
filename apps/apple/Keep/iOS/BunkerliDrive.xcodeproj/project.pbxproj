@@ -1,0 +1,1017 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000001 /* FinderErrorController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* FinderErrorController.swift */; };
+		B10000000000000000000001 /* BunkerliDriveApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000001 /* BunkerliDriveApp.swift */; };
+		B10000000000000000000002 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000002 /* Assets.xcassets */; };
+		B10000000000000000000004 /* BunkerliDriveUI in Frameworks */ = {isa = PBXBuildFile; productRef = B90000000000000000000001 /* BunkerliDriveUI */; };
+		B1000000000000000000000A /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000000A /* AppIcon.icon */; };
+		B10000000000000000000201 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000201 /* PrivacyInfo.xcprivacy */; };
+		B10000000000000000000202 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000201 /* PrivacyInfo.xcprivacy */; };
+		B10000000000000000000203 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000201 /* PrivacyInfo.xcprivacy */; };
+		B10000000000000000000204 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000201 /* PrivacyInfo.xcprivacy */; };
+		B10000000000000000000205 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D20000000000000000000201 /* PrivacyInfo.xcprivacy */; };
+		B10000000000000000000206 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D20000000000000000000201 /* PrivacyInfo.xcprivacy */; };
+		B10000000000000000000211 /* THIRD_PARTY_NOTICES.md in Resources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000211 /* THIRD_PARTY_NOTICES.md */; };
+		B10000000000000000000212 /* licenses in Resources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000212 /* licenses */; };
+		B10000000000000000000213 /* THIRD_PARTY_NOTICES.md in Resources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000211 /* THIRD_PARTY_NOTICES.md */; };
+		B10000000000000000000214 /* licenses in Resources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000212 /* licenses */; };
+		C10000000000000000000001 /* KeepFinder.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000001 /* KeepFinder.swift */; };
+		C10000000000000000000004 /* BunkerliFinder in Frameworks */ = {isa = PBXBuildFile; productRef = C90000000000000000000001 /* BunkerliFinder */; };
+		C10000000000000000000005 /* KeepFinder.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C20000000000000000000004 /* KeepFinder.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D10000000000000000000001 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20000000000000000000001 /* ShareViewController.swift */; };
+		D10000000000000000000005 /* KeepShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D20000000000000000000004 /* KeepShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		E10000000000000000000001 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000001 /* main.swift */; };
+		E10000000000000000000002 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000002 /* Assets.xcassets */; };
+		E10000000000000000000003 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = B2000000000000000000000A /* AppIcon.icon */; };
+		E10000000000000000000004 /* BunkerliDriveUI in Frameworks */ = {isa = PBXBuildFile; productRef = E90000000000000000000001 /* BunkerliDriveUI */; };
+		E10000000000000000000005 /* KeepFinderMac.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F20000000000000000000004 /* KeepFinderMac.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		E10000000000000000000006 /* BunkerliDriveFinderUI.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A20000000000000000000004 /* BunkerliDriveFinderUI.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F10000000000000000000001 /* KeepFinder.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000001 /* KeepFinder.swift */; };
+		F10000000000000000000004 /* BunkerliFinder in Frameworks */ = {isa = PBXBuildFile; productRef = F90000000000000000000001 /* BunkerliFinder */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C00000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B80000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C50000000000000000000001;
+			remoteInfo = KeepFinder;
+		};
+		D00000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B80000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D50000000000000000000001;
+			remoteInfo = KeepShare;
+		};
+		E00000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B80000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F50000000000000000000001;
+			remoteInfo = KeepFinderMac;
+		};
+		E00000000000000000000003 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B80000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A50000000000000000000001;
+			remoteInfo = KeepFinderUIMac;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B30000000000000000000003 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C10000000000000000000005 /* KeepFinder.appex in Embed Foundation Extensions */,
+				D10000000000000000000005 /* KeepShare.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E30000000000000000000003 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E10000000000000000000005 /* KeepFinderMac.appex in Embed Foundation Extensions */,
+				E10000000000000000000006 /* BunkerliDriveFinderUI.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		A20000000000000000000001 /* FinderErrorController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = FinderErrorController.swift; path = ../Sources/BunkerliDriveFinderUI/FinderErrorController.swift; sourceTree = SOURCE_ROOT; };
+		A20000000000000000000002 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A20000000000000000000003 /* KeepFinderUIMac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KeepFinderUIMac.entitlements; sourceTree = "<group>"; };
+		A20000000000000000000004 /* BunkerliDriveFinderUI.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = BunkerliDriveFinderUI.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B20000000000000000000001 /* BunkerliDriveApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BunkerliDriveApp.swift; sourceTree = "<group>"; };
+		B20000000000000000000002 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B20000000000000000000004 /* Bunkerli Drive.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Bunkerli Drive.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		B2000000000000000000000A /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = SOURCE_ROOT; };
+		B2000000000000000000000B /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Signing.xcconfig; path = ../../Signing.xcconfig; sourceTree = SOURCE_ROOT; };
+		B20000000000000000000201 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		B20000000000000000000211 /* THIRD_PARTY_NOTICES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = THIRD_PARTY_NOTICES.md; path = ../../../../THIRD_PARTY_NOTICES.md; sourceTree = SOURCE_ROOT; };
+		B20000000000000000000212 /* licenses */ = {isa = PBXFileReference; lastKnownFileType = folder; name = licenses; path = ../../../../licenses; sourceTree = SOURCE_ROOT; };
+		C20000000000000000000001 /* KeepFinder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeepFinder.swift; sourceTree = "<group>"; };
+		C20000000000000000000002 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		C20000000000000000000003 /* KeepFinder.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KeepFinder.entitlements; sourceTree = "<group>"; };
+		C20000000000000000000004 /* KeepFinder.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = KeepFinder.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D20000000000000000000001 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		D20000000000000000000002 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		D20000000000000000000003 /* KeepShare.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KeepShare.entitlements; sourceTree = "<group>"; };
+		D20000000000000000000004 /* KeepShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = KeepShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D20000000000000000000201 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		E20000000000000000000001 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = main.swift; path = ../Sources/BunkerliDrive/main.swift; sourceTree = SOURCE_ROOT; };
+		E20000000000000000000002 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		E20000000000000000000003 /* BunkerliDriveMac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = BunkerliDriveMac.entitlements; sourceTree = "<group>"; };
+		E20000000000000000000004 /* Bunkerli Drive.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Bunkerli Drive.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		F20000000000000000000002 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F20000000000000000000003 /* KeepFinderMac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KeepFinderMac.entitlements; sourceTree = "<group>"; };
+		F20000000000000000000004 /* KeepFinderMac.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = KeepFinderMac.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A30000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B30000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000004 /* BunkerliDriveUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C30000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C10000000000000000000004 /* BunkerliFinder in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D30000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E30000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E10000000000000000000004 /* BunkerliDriveUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F30000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F10000000000000000000004 /* BunkerliFinder in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A40000000000000000000002 /* MacFinderUI */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000001 /* FinderErrorController.swift */,
+				A20000000000000000000002 /* Info.plist */,
+				A20000000000000000000003 /* KeepFinderUIMac.entitlements */,
+			);
+			path = MacFinderUI;
+			sourceTree = "<group>";
+		};
+		B40000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				B2000000000000000000000B /* Signing.xcconfig */,
+				B20000000000000000000201 /* PrivacyInfo.xcprivacy */,
+				B40000000000000000000002 /* Keep */,
+				C40000000000000000000002 /* KeepFinder */,
+				D40000000000000000000002 /* KeepShare */,
+				E40000000000000000000002 /* Mac */,
+				F40000000000000000000002 /* MacFinder */,
+				A40000000000000000000002 /* MacFinderUI */,
+				B40000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B40000000000000000000002 /* Keep */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000001 /* BunkerliDriveApp.swift */,
+				B20000000000000000000002 /* Assets.xcassets */,
+				B2000000000000000000000A /* AppIcon.icon */,
+				B20000000000000000000211 /* THIRD_PARTY_NOTICES.md */,
+				B20000000000000000000212 /* licenses */,
+			);
+			path = Keep;
+			sourceTree = "<group>";
+		};
+		B40000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000004 /* Bunkerli Drive.app */,
+				C20000000000000000000004 /* KeepFinder.appex */,
+				D20000000000000000000004 /* KeepShare.appex */,
+				E20000000000000000000004 /* Bunkerli Drive.app */,
+				F20000000000000000000004 /* KeepFinderMac.appex */,
+				A20000000000000000000004 /* BunkerliDriveFinderUI.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C40000000000000000000002 /* KeepFinder */ = {
+			isa = PBXGroup;
+			children = (
+				C20000000000000000000001 /* KeepFinder.swift */,
+				C20000000000000000000002 /* Info.plist */,
+				C20000000000000000000003 /* KeepFinder.entitlements */,
+			);
+			path = KeepFinder;
+			sourceTree = "<group>";
+		};
+		D40000000000000000000002 /* KeepShare */ = {
+			isa = PBXGroup;
+			children = (
+				D20000000000000000000001 /* ShareViewController.swift */,
+				D20000000000000000000002 /* Info.plist */,
+				D20000000000000000000003 /* KeepShare.entitlements */,
+				D20000000000000000000201 /* PrivacyInfo.xcprivacy */,
+			);
+			path = KeepShare;
+			sourceTree = "<group>";
+		};
+		E40000000000000000000002 /* Mac */ = {
+			isa = PBXGroup;
+			children = (
+				E20000000000000000000001 /* main.swift */,
+				E20000000000000000000002 /* Info.plist */,
+				E20000000000000000000003 /* BunkerliDriveMac.entitlements */,
+			);
+			path = Mac;
+			sourceTree = "<group>";
+		};
+		F40000000000000000000002 /* MacFinder */ = {
+			isa = PBXGroup;
+			children = (
+				F20000000000000000000002 /* Info.plist */,
+				F20000000000000000000003 /* KeepFinderMac.entitlements */,
+			);
+			path = MacFinder;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A50000000000000000000001 /* KeepFinderUIMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A70000000000000000000002 /* Build configuration list for PBXNativeTarget "KeepFinderUIMac" */;
+			buildPhases = (
+				A60000000000000000000001 /* Sources */,
+				A30000000000000000000001 /* Frameworks */,
+				A60000000000000000000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KeepFinderUIMac;
+			packageProductDependencies = (
+			);
+			productName = KeepFinderUIMac;
+			productReference = A20000000000000000000004 /* BunkerliDriveFinderUI.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		B50000000000000000000001 /* BunkerliDrive */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B70000000000000000000002 /* Build configuration list for PBXNativeTarget "BunkerliDrive" */;
+			buildPhases = (
+				B60000000000000000000001 /* Sources */,
+				B30000000000000000000001 /* Frameworks */,
+				B60000000000000000000002 /* Resources */,
+				B30000000000000000000003 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C00000000000000000000002 /* PBXTargetDependency */,
+				D00000000000000000000002 /* PBXTargetDependency */,
+			);
+			name = BunkerliDrive;
+			packageProductDependencies = (
+				B90000000000000000000001 /* BunkerliDriveUI */,
+			);
+			productName = BunkerliDrive;
+			productReference = B20000000000000000000004 /* Bunkerli Drive.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C50000000000000000000001 /* KeepFinder */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C70000000000000000000002 /* Build configuration list for PBXNativeTarget "KeepFinder" */;
+			buildPhases = (
+				C60000000000000000000001 /* Sources */,
+				C30000000000000000000001 /* Frameworks */,
+				C60000000000000000000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KeepFinder;
+			packageProductDependencies = (
+				C90000000000000000000001 /* BunkerliFinder */,
+			);
+			productName = KeepFinder;
+			productReference = C20000000000000000000004 /* KeepFinder.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		D50000000000000000000001 /* KeepShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D70000000000000000000002 /* Build configuration list for PBXNativeTarget "KeepShare" */;
+			buildPhases = (
+				D60000000000000000000001 /* Sources */,
+				D30000000000000000000001 /* Frameworks */,
+				D60000000000000000000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KeepShare;
+			productName = KeepShare;
+			productReference = D20000000000000000000004 /* KeepShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		E50000000000000000000001 /* BunkerliDrive Mac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E70000000000000000000002 /* Build configuration list for PBXNativeTarget "BunkerliDrive Mac" */;
+			buildPhases = (
+				E60000000000000000000001 /* Sources */,
+				E30000000000000000000001 /* Frameworks */,
+				E60000000000000000000002 /* Resources */,
+				E30000000000000000000003 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E00000000000000000000002 /* PBXTargetDependency */,
+				E00000000000000000000004 /* PBXTargetDependency */,
+			);
+			name = "BunkerliDrive Mac";
+			packageProductDependencies = (
+				E90000000000000000000001 /* BunkerliDriveUI */,
+			);
+			productName = BunkerliDrive;
+			productReference = E20000000000000000000004 /* Bunkerli Drive.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F50000000000000000000001 /* KeepFinderMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F70000000000000000000002 /* Build configuration list for PBXNativeTarget "KeepFinderMac" */;
+			buildPhases = (
+				F60000000000000000000001 /* Sources */,
+				F30000000000000000000001 /* Frameworks */,
+				F60000000000000000000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KeepFinderMac;
+			packageProductDependencies = (
+				F90000000000000000000001 /* BunkerliFinder */,
+			);
+			productName = KeepFinderMac;
+			productReference = F20000000000000000000004 /* KeepFinderMac.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B80000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+			};
+			buildConfigurationList = B70000000000000000000001 /* Build configuration list for PBXProject "BunkerliDrive" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = B40000000000000000000001;
+			packageReferences = (
+				B90000000000000000000002 /* XCLocalSwiftPackageReference ".." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B40000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B50000000000000000000001 /* BunkerliDrive */,
+				C50000000000000000000001 /* KeepFinder */,
+				D50000000000000000000001 /* KeepShare */,
+				E50000000000000000000001 /* BunkerliDrive Mac */,
+				F50000000000000000000001 /* KeepFinderMac */,
+				A50000000000000000000001 /* KeepFinderUIMac */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A60000000000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000206 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B60000000000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000211 /* THIRD_PARTY_NOTICES.md in Resources */,
+				B10000000000000000000212 /* licenses in Resources */,
+				B10000000000000000000201 /* PrivacyInfo.xcprivacy in Resources */,
+				B10000000000000000000002 /* Assets.xcassets in Resources */,
+				B1000000000000000000000A /* AppIcon.icon in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C60000000000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000203 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D60000000000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000205 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E60000000000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000213 /* THIRD_PARTY_NOTICES.md in Resources */,
+				B10000000000000000000214 /* licenses in Resources */,
+				B10000000000000000000202 /* PrivacyInfo.xcprivacy in Resources */,
+				E10000000000000000000002 /* Assets.xcassets in Resources */,
+				E10000000000000000000003 /* AppIcon.icon in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F60000000000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000204 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A60000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000001 /* FinderErrorController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B60000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000001 /* BunkerliDriveApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C60000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C10000000000000000000001 /* KeepFinder.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D60000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D10000000000000000000001 /* ShareViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E60000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E10000000000000000000001 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F60000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F10000000000000000000001 /* KeepFinder.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C00000000000000000000002 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C50000000000000000000001 /* KeepFinder */;
+			targetProxy = C00000000000000000000001 /* PBXContainerItemProxy */;
+		};
+		D00000000000000000000002 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D50000000000000000000001 /* KeepShare */;
+			targetProxy = D00000000000000000000001 /* PBXContainerItemProxy */;
+		};
+		E00000000000000000000002 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F50000000000000000000001 /* KeepFinderMac */;
+			targetProxy = E00000000000000000000001 /* PBXContainerItemProxy */;
+		};
+		E00000000000000000000004 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A50000000000000000000001 /* KeepFinderUIMac */;
+			targetProxy = E00000000000000000000003 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A70000000000000000000021 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				CODE_SIGN_ENTITLEMENTS = MacFinderUI/KeepFinderUIMac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MacFinderUI/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bunkerli Drive";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.bunkerli.drive.finder-ui";
+				PRODUCT_MODULE_NAME = BunkerliDriveFinderUI;
+				PRODUCT_NAME = BunkerliDriveFinderUI;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A70000000000000000000022 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				CODE_SIGN_ENTITLEMENTS = MacFinderUI/KeepFinderUIMac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MacFinderUI/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bunkerli Drive";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.bunkerli.drive.finder-ui";
+				PRODUCT_MODULE_NAME = BunkerliDriveFinderUI;
+				PRODUCT_NAME = BunkerliDriveFinderUI;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		B70000000000000000000011 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B2000000000000000000000B /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		B70000000000000000000012 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B2000000000000000000000B /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		B70000000000000000000021 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Keep/BunkerliDrive.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Keep/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bunkerli Drive";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Bunkerli Drive uses Face ID to open locked notes.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Bunkerli Drive connects to a server on your local network when you choose one.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bunkerli.drive;
+				PRODUCT_NAME = "Bunkerli Drive";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B70000000000000000000022 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Keep/BunkerliDrive.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Keep/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bunkerli Drive";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Bunkerli Drive uses Face ID to open locked notes.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Bunkerli Drive connects to a server on your local network when you choose one.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bunkerli.drive;
+				PRODUCT_NAME = "Bunkerli Drive";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C70000000000000000000021 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = KeepFinder/KeepFinder.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = KeepFinder/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bunkerli Drive";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = com.bunkerli.drive.finder;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C70000000000000000000022 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = KeepFinder/KeepFinder.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = KeepFinder/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bunkerli Drive";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = com.bunkerli.drive.finder;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D70000000000000000000021 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = KeepShare/KeepShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = KeepShare/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bunkerli Drive";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = com.bunkerli.drive.share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D70000000000000000000022 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = KeepShare/KeepShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = KeepShare/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bunkerli Drive";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = com.bunkerli.drive.share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E70000000000000000000021 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Mac/BunkerliDriveMac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Mac/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bunkerli Drive";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bunkerli.drive;
+				PRODUCT_NAME = "Bunkerli Drive";
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		E70000000000000000000022 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Mac/BunkerliDriveMac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Mac/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bunkerli Drive";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bunkerli.drive;
+				PRODUCT_NAME = "Bunkerli Drive";
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		F70000000000000000000021 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				CODE_SIGN_ENTITLEMENTS = MacFinder/KeepFinderMac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MacFinder/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bunkerli Drive";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bunkerli.drive.finder;
+				PRODUCT_MODULE_NAME = KeepFinderMac;
+				PRODUCT_NAME = KeepFinderMac;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		F70000000000000000000022 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				CODE_SIGN_ENTITLEMENTS = MacFinder/KeepFinderMac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MacFinder/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bunkerli Drive";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bunkerli.drive.finder;
+				PRODUCT_MODULE_NAME = KeepFinderMac;
+				PRODUCT_NAME = KeepFinderMac;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A70000000000000000000002 /* Build configuration list for PBXNativeTarget "KeepFinderUIMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A70000000000000000000021 /* Debug */,
+				A70000000000000000000022 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B70000000000000000000001 /* Build configuration list for PBXProject "BunkerliDrive" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B70000000000000000000011 /* Debug */,
+				B70000000000000000000012 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B70000000000000000000002 /* Build configuration list for PBXNativeTarget "BunkerliDrive" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B70000000000000000000021 /* Debug */,
+				B70000000000000000000022 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C70000000000000000000002 /* Build configuration list for PBXNativeTarget "KeepFinder" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C70000000000000000000021 /* Debug */,
+				C70000000000000000000022 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D70000000000000000000002 /* Build configuration list for PBXNativeTarget "KeepShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D70000000000000000000021 /* Debug */,
+				D70000000000000000000022 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E70000000000000000000002 /* Build configuration list for PBXNativeTarget "BunkerliDrive Mac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E70000000000000000000021 /* Debug */,
+				E70000000000000000000022 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F70000000000000000000002 /* Build configuration list for PBXNativeTarget "KeepFinderMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F70000000000000000000021 /* Debug */,
+				F70000000000000000000022 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		B90000000000000000000002 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		B90000000000000000000001 /* BunkerliDriveUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BunkerliDriveUI;
+		};
+		C90000000000000000000001 /* BunkerliFinder */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BunkerliFinder;
+		};
+		E90000000000000000000001 /* BunkerliDriveUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BunkerliDriveUI;
+		};
+		F90000000000000000000001 /* BunkerliFinder */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BunkerliFinder;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = B80000000000000000000001 /* Project object */;
+}

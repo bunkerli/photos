@@ -1,0 +1,15 @@
+:root, [data-md-color-scheme="default"] {
+  --md-primary-fg-color: #2350e0;
+  --md-primary-fg-color--light: #4a6fe6;
+  --md-primary-fg-color--dark: #1a3db0;
+  --md-accent-fg-color: #2350e0;
+  --md-typeset-a-color: #2350e0;
+}
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #16181e;
+  --md-primary-fg-color--light: #2a2d36;
+  --md-primary-fg-color--dark: #0e0f13;
+  --md-accent-fg-color: #6f8fff;
+  --md-typeset-a-color: #6f8fff;
+  --md-default-bg-color: #0e0f13;
+}

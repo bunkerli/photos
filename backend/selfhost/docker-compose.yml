@@ -1,0 +1,85 @@
+# Self-hosting (docs/self-hosting.md), from an image built here: none is published. `cp .env.example .env`, then one of:
+#   docker compose up -d                        on this machine only: http://localhost:8080
+#   docker compose --profile domain up -d       on the internet: Caddy gets HTTPS for BUNKERLI_DOMAIN
+#   docker compose --profile tailscale up -d    on your tailnet: https://bunkerli.<tailnet>.ts.net
+services:
+  bunkerli:
+    image: ${BUNKERLI_IMAGE:-bunkerli-server:local}
+    build: ..
+    pull_policy: build
+    container_name: ${BUNKERLI_CONTAINER:-bunkerli}
+    restart: unless-stopped
+    user: "${BUNKERLI_UID:-1654}:${BUNKERLI_GID:-1654}"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 512
+    mem_limit: ${BUNKERLI_MEM_LIMIT:-2g}
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+    ports:
+      - "${BUNKERLI_PORT:-127.0.0.1:8080}:8080"
+    environment:
+      - BUNKERLI_ALLOWED_HOSTS=${BUNKERLI_ALLOWED_HOSTS:-*}
+      - BUNKERLI_STORAGE_ROOT=/var/lib/bunkerli
+      - BUNKERLI_BLOB_ROOT=/var/lib/bunkerli-blob
+      - BUNKERLI_DATABASE_URL=${BUNKERLI_DATABASE_URL:-}
+      - BUNKERLI_PACK_SIZE=${BUNKERLI_PACK_SIZE:-65536}
+      - BUNKERLI_ALLOW_PERMANENT_DELETE=${BUNKERLI_ALLOW_PERMANENT_DELETE:-false}
+      - BUNKERLI_PEPPER=${BUNKERLI_PEPPER:-}
+      - BUNKERLI_INVITE_CODE=${BUNKERLI_INVITE_CODE:-}
+      - BUNKERLI_ALLOW_REGISTRATION=${BUNKERLI_ALLOW_REGISTRATION:-true}
+      - BUNKERLI_STORAGE_LIMIT_BYTES=${BUNKERLI_STORAGE_LIMIT_BYTES:-107374182400}
+      - BUNKERLI_TRAFFIC_LIMIT_BYTES=${BUNKERLI_TRAFFIC_LIMIT_BYTES:-10995116277760}
+      - BUNKERLI_TRUSTED_PROXIES=${BUNKERLI_TRUSTED_PROXIES:-}
+    volumes:
+      - ${BUNKERLI_DATA_DIR:-bunkerli-data}:/var/lib/bunkerli
+      - ${BUNKERLI_BLOB_DIR:-bunkerli-blobs}:/var/lib/bunkerli-blob
+
+  caddy:
+    image: caddy:2
+    profiles: [domain]
+    restart: unless-stopped
+    depends_on:
+      - bunkerli
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      - BUNKERLI_DOMAIN=${BUNKERLI_DOMAIN:-}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+  tailscale:
+    image: tailscale/tailscale:stable
+    profiles: [tailscale]
+    restart: unless-stopped
+    depends_on:
+      - bunkerli
+    hostname: ${BUNKERLI_TAILSCALE_NAME:-bunkerli}
+    environment:
+      - TS_AUTHKEY=${TS_AUTHKEY:-}
+      - TS_HOSTNAME=${BUNKERLI_TAILSCALE_NAME:-bunkerli}
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_USERSPACE=true
+      - TS_SERVE_CONFIG=/config/serve.json
+    volumes:
+      - ./tailscale-serve.json:/config/serve.json:ro
+      - tailscale-state:/var/lib/tailscale
+
+volumes:
+  bunkerli-data:
+  bunkerli-blobs:
+  caddy-data:
+  caddy-config:
+  tailscale-state:

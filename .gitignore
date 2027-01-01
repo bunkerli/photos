@@ -1,0 +1,37 @@
+# Global/editor/OS. Rules for one part of the tree live in that part's own .gitignore (the
+# server's next to it, so .NET's bin/obj rules reach nothing else).
+.vscode/
+.idea/
+.DS_Store
+
+# OS / editor junk
+._*
+Thumbs.db
+*.swp
+*~
+*.iml
+*.log
+*.pid
+
+# Per-machine Claude Code state. CLAUDE.md (and any shared commands or
+# skills) stay tracked; a lock file and personal permission grants don't.
+.claude/scheduled_tasks.lock
+.claude/settings.local.json
+
+# Rust build output
+core/target/
+apps/flutter/rust/target/
+
+# Models and data scripts/fetch-assets.sh puts in place (scripts/assets.txt)
+/models/
+core/crates/bunkerli-photos/assets/gazetteer/
+
+# Generated Photos web bundle (scripts/build-web.sh)
+backend/wwwroot/
+
+# Docs site build output (mkdocs build; the Pages workflow builds into _site)
+/site/
+/_site/
+
+# Screenshot reports, results and captures (scripts/screenshot-report.py, tests/ui/snapshots.sh)
+/build/

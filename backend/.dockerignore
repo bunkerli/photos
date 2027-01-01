@@ -1,0 +1,8 @@
+data/
+blobs/
+tests/
+.DS_Store
+*.log
+.env
+bunkerli-server/target/
+selfhost/

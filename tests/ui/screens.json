@@ -1,0 +1,534 @@
+{
+  "about": "Screens the screenshot tests capture on every platform (tests/ui/screenshots, run by tests/ui/snapshots.sh). Per app, a list per platform (macos, ios, android; windows and web later): args are the app's dev launch flags (features.md, 'Native screenshot tests'), words naming a file in tests/ui/fixtures/ become its path; delay is seconds after launch (default below). fresh starts the screen on a fresh seeded server, so that no launch before it left a job half done. compare: pixelmatch's threshold (0 to 1, how far apart in YIQ colour two pixels may be and still match) and the share of pixels that may differ before a shot fails. windowSize: the Mac window's content size.",
+  "delay": 12,
+  "compare": {
+    "threshold": 0.1,
+    "maxDiffRatio": 0.002,
+    "ignore": {
+      "ios": [
+        { "why": "the status bar: the simulator sometimes leaves the Dynamic Island out of the capture and draws the clock and battery differently", "x": [0, 1], "y": [0.01, 0.065] },
+        { "why": "the home indicator, which the simulator draws differently from one capture to the next", "x": [0.3, 0.7], "y": [0.982, 0.993] }
+      ],
+      "android": [
+        { "why": "the status bar: demo mode pins the clock and icons, but the emulator still draws its signal glyphs differently", "x": [0, 1], "y": [0, 0.04] }
+      ]
+    }
+  },
+  "windowSize": "1440x900",
+  "apps": {
+    "photos": {
+      "macos": [
+        {
+          "name": "01_timeline",
+          "args": ""
+        },
+        {
+          "name": "02_photo_viewer",
+          "args": "--view 0"
+        },
+        {
+          "name": "03_favorites",
+          "args": "--goto section:favorites"
+        },
+        {
+          "name": "04_albums",
+          "args": "--goto section:albums"
+        },
+        {
+          "name": "05_map",
+          "args": "--goto section:map"
+        },
+        {
+          "name": "06_trips",
+          "args": "--goto section:trips"
+        },
+        {
+          "name": "07_people",
+          "args": "--goto section:people"
+        },
+        {
+          "name": "08_duplicates",
+          "args": "--goto section:duplicates"
+        },
+        {
+          "name": "09_imports",
+          "args": "--goto screen:imports"
+        },
+        {
+          "name": "10_immich_import",
+          "args": "--goto screen:imports,import:immich"
+        },
+        {
+          "name": "11_takeout_import",
+          "args": "--goto screen:imports,import:takeout"
+        },
+        {
+          "name": "12_apple_photos_import",
+          "args": "--goto screen:imports,import:applephotos"
+        },
+        {
+          "name": "13_sync",
+          "args": "--goto screen:sync",
+          "delay": 20
+        },
+        {
+          "name": "14_mirror_form",
+          "args": "--goto screen:sync,mirror:add"
+        },
+        {
+          "name": "15_history",
+          "args": "--goto screen:history"
+        },
+        {
+          "name": "16_settings",
+          "args": "--goto screen:settings"
+        },
+        {
+          "name": "17_search",
+          "args": "--search"
+        }
+      ],
+      "flutter_macos": [
+        {
+          "name": "01_timeline",
+          "args": ""
+        },
+        {
+          "name": "02_photo_viewer",
+          "args": "--view 0"
+        },
+        {
+          "name": "03_favorites",
+          "args": "--goto section:favorites"
+        },
+        {
+          "name": "04_albums",
+          "args": "--goto section:albums"
+        },
+        {
+          "name": "05_map",
+          "args": "--goto section:map"
+        },
+        {
+          "name": "06_trips",
+          "args": "--goto section:trips"
+        },
+        {
+          "name": "07_people",
+          "args": "--goto section:people"
+        },
+        {
+          "name": "08_duplicates",
+          "args": "--goto section:duplicates",
+          "delay": 25
+        },
+        {
+          "name": "09_imports",
+          "args": "--goto screen:imports"
+        },
+        {
+          "name": "10_immich_import",
+          "args": "--goto screen:imports,import:immich"
+        },
+        {
+          "name": "13_sync",
+          "args": "--goto screen:sync",
+          "delay": 20
+        },
+        {
+          "name": "14_mirror_form",
+          "args": "--goto screen:sync,mirror:add"
+        },
+        {
+          "name": "15_history",
+          "args": "--goto screen:history"
+        },
+        {
+          "name": "16_settings",
+          "args": "--goto screen:settings"
+        }
+      ],
+      "flutter_linux": [
+        {
+          "name": "01_timeline",
+          "args": ""
+        },
+        {
+          "name": "02_photo_viewer",
+          "args": "--view 0"
+        },
+        {
+          "name": "03_favorites",
+          "args": "--goto section:favorites"
+        },
+        {
+          "name": "04_albums",
+          "args": "--goto section:albums"
+        },
+        {
+          "name": "05_map",
+          "args": "--goto section:map"
+        },
+        {
+          "name": "06_trips",
+          "args": "--goto section:trips"
+        },
+        {
+          "name": "07_people",
+          "args": "--goto section:people"
+        },
+        {
+          "name": "08_duplicates",
+          "args": "--goto section:duplicates",
+          "delay": 60, "fresh": true
+        },
+        {
+          "name": "09_imports",
+          "args": "--goto screen:imports"
+        },
+        {
+          "name": "10_immich_import",
+          "args": "--goto screen:imports,import:immich"
+        },
+        {
+          "name": "13_sync",
+          "args": "--goto screen:sync",
+          "delay": 20
+        },
+        {
+          "name": "14_mirror_form",
+          "args": "--goto screen:sync,mirror:add"
+        },
+        {
+          "name": "15_history",
+          "args": "--goto screen:history",
+          "ignore": {
+            "flutter_linux": [
+              { "why": "the time of the commit this run made", "x": [0.18, 0.31], "y": [0.15, 0.18] },
+              { "why": "the four photos shown, which follow the order the seeded photos were made in", "x": [0.82, 0.935], "y": [0.12, 0.18] }
+            ]
+          }
+        },
+        {
+          "name": "16_settings",
+          "args": "--goto screen:settings"
+        }
+      ],
+      "ios": [
+        {
+          "name": "01_timeline",
+          "args": ""
+        },
+        {
+          "name": "02_photo_viewer",
+          "args": "--view 0"
+        },
+        {
+          "name": "03_albums",
+          "args": "--goto section:albums"
+        },
+        {
+          "name": "04_map",
+          "args": "--goto section:map"
+        },
+        {
+          "name": "05_people",
+          "args": "--goto section:people"
+        },
+        {
+          "name": "06_more",
+          "args": "--goto tab:more"
+        },
+        {
+          "name": "07_favorites",
+          "args": "--goto section:favorites"
+        },
+        {
+          "name": "08_trips",
+          "args": "--goto section:trips"
+        },
+        {
+          "name": "09_duplicates",
+          "args": "--goto section:duplicates"
+        },
+        {
+          "name": "10_imports",
+          "args": "--goto screen:imports"
+        },
+        {
+          "name": "11_immich_import",
+          "args": "--goto screen:imports,import:immich"
+        },
+        {
+          "name": "13_sync",
+          "args": "--goto screen:sync",
+          "delay": 20
+        },
+        {
+          "name": "14_mirror_form",
+          "args": "--goto screen:sync,mirror:add"
+        },
+        {
+          "name": "15_history",
+          "args": "--goto screen:history",
+          "ignore": { "ios": [ { "why": "the time of the commit this run made", "x": [0.09, 0.6], "y": [0.283, 0.3] } ] }
+        },
+        {
+          "name": "16_settings",
+          "args": "--goto screen:settings",
+          "ignore": { "ios": [ { "why": "the traffic total, which counts what this run downloaded", "x": [0.39, 0.93], "y": [0.392, 0.41] } ] }
+        }
+      ],
+      "android": [
+        {
+          "name": "01_timeline",
+          "args": ""
+        },
+        {
+          "name": "02_photo_viewer",
+          "args": "--view 0"
+        },
+        {
+          "name": "03_albums",
+          "args": "--goto section:albums"
+        },
+        {
+          "name": "04_map",
+          "args": "--goto section:map"
+        },
+        {
+          "name": "05_people",
+          "args": "--goto section:people"
+        },
+        {
+          "name": "06_more",
+          "args": "--goto tab:more"
+        },
+        {
+          "name": "07_favorites",
+          "args": "--goto section:favorites"
+        },
+        {
+          "name": "08_trips",
+          "args": "--goto section:trips"
+        },
+        {
+          "name": "09_duplicates",
+          "args": "--goto section:duplicates"
+        },
+        {
+          "name": "10_imports",
+          "args": "--goto screen:imports"
+        },
+        {
+          "name": "11_immich_import",
+          "args": "--goto screen:imports,import:immich"
+        },
+        {
+          "name": "13_sync",
+          "args": "--goto screen:sync",
+          "delay": 20
+        },
+        {
+          "name": "14_mirror_form",
+          "args": "--goto screen:sync,mirror:add"
+        },
+        {
+          "name": "15_history",
+          "args": "--goto screen:history",
+          "ignore": { "ios": [ { "why": "the time of the commit this run made", "x": [0.09, 0.6], "y": [0.283, 0.3] } ] }
+        },
+        {
+          "name": "16_settings",
+          "args": "--goto screen:settings",
+          "ignore": { "ios": [ { "why": "the traffic total, which counts what this run downloaded", "x": [0.39, 0.93], "y": [0.392, 0.41] } ] }
+        }
+      ],
+      "coldstart": {
+        "about": "The timeline from a cold start, in order, on a fresh seeded server: scripts/snapshot_fixture.py holds the app's head or download requests so each stage stays put while it is captured, and commits newer photos to the server between stages (tests/ui/screenshots/harness.mjs runColdStart; features.md, 'Native screenshot tests').",
+        "stages": [
+          {
+            "name": "cold_1_first_render",
+            "stage": "1 · First launch, nothing from the server yet (head request held)"
+          },
+          {
+            "name": "cold_2a_catching_up",
+            "stage": "2 · First launch, server reached, still behind (downloads held)",
+            "ignore": {
+              "ios": [
+                { "why": "the catch-up line, a segment sliding across while how far it has got is unknown", "x": [0, 1], "y": [0.1315, 0.136] }
+              ]
+            }
+          },
+          {
+            "name": "cold_2b_caught_up",
+            "stage": "2 · First launch, caught up"
+          },
+          {
+            "name": "cold_3a_cached",
+            "stage": "3 · Later launch, server 3 commits ahead: cached timeline (head request held)"
+          },
+          {
+            "name": "cold_3b_catching_up",
+            "stage": "3 · Later launch, catching up (downloads held)",
+            "ignore": {
+              "ios": [
+                { "why": "the catch-up line, a segment sliding across while how far it has got is unknown", "x": [0, 1], "y": [0.1315, 0.136] }
+              ]
+            }
+          },
+          {
+            "name": "cold_3c_caught_up",
+            "stage": "3 · Later launch, caught up"
+          },
+          {
+            "name": "cold_4a_refreshing",
+            "stage": "4 · Pull to refresh, server 2 commits ahead: fetching 0 of 2 changes (downloads held)",
+            "ignore": {
+              "ios": [
+                { "why": "the catch-up line, a segment sliding across while how far it has got is unknown", "x": [0, 1], "y": [0.1315, 0.136] }
+              ]
+            },
+            "platforms": [
+              "ios"
+            ]
+          },
+          {
+            "name": "cold_4b_refreshed",
+            "stage": "4 · Pull to refresh: after",
+            "platforms": [
+              "ios"
+            ]
+          }
+        ]
+      }
+    },
+    "keep": {
+      "setup": "--upload keep-files",
+      "macos": [
+        {
+          "name": "01_files",
+          "args": ""
+        },
+        {
+          "name": "02_folder",
+          "args": "--goto folder:Documents"
+        },
+        {
+          "name": "03_offline",
+          "args": "--goto place:offline"
+        },
+        {
+          "name": "04_notes",
+          "args": "--goto place:notes"
+        },
+        {
+          "name": "05_lost_and_found",
+          "args": "--goto place:lostAndFound"
+        },
+        {
+          "name": "06_duplicates",
+          "args": "--goto place:duplicates"
+        },
+        {
+          "name": "07_imports",
+          "args": "--goto place:imports"
+        },
+        {
+          "name": "08_nextcloud_import",
+          "args": "--goto place:imports,import:nextcloud"
+        },
+        {
+          "name": "09_sync",
+          "args": "--goto place:sync",
+          "delay": 20
+        },
+        {
+          "name": "10_mirror_form",
+          "args": "--goto place:sync,mirror:add"
+        },
+        {
+          "name": "11_history",
+          "args": "--goto place:history"
+        },
+        {
+          "name": "12_settings",
+          "args": "--goto place:settings"
+        },
+        {
+          "name": "13_file_history",
+          "args": "--goto versions:Documents/notes.txt",
+          "delay": 25
+        },
+        {
+          "name": "14_folder_picker",
+          "args": "--dialog folder"
+        }
+      ],
+      "ios": [
+        {
+          "name": "01_files",
+          "args": ""
+        },
+        {
+          "name": "02_folder",
+          "args": "--goto folder:Documents"
+        },
+        {
+          "name": "03_offline",
+          "args": "--goto tab:offline"
+        },
+        {
+          "name": "04_notes",
+          "args": "--goto tab:notes"
+        },
+        {
+          "name": "05_more",
+          "args": "--goto tab:more"
+        },
+        {
+          "name": "06_lost_and_found",
+          "args": "--goto place:lostAndFound"
+        },
+        {
+          "name": "07_duplicates",
+          "args": "--goto place:duplicates"
+        },
+        {
+          "name": "08_imports",
+          "args": "--goto place:imports"
+        },
+        {
+          "name": "09_nextcloud_import",
+          "args": "--goto place:imports,import:nextcloud"
+        },
+        {
+          "name": "10_sync",
+          "args": "--goto place:sync",
+          "delay": 20
+        },
+        {
+          "name": "11_mirror_form",
+          "args": "--goto place:sync,mirror:add"
+        },
+        {
+          "name": "12_history",
+          "args": "--goto place:history"
+        },
+        {
+          "name": "13_settings",
+          "args": "--goto place:settings"
+        },
+        {
+          "name": "14_file_history",
+          "args": "--goto versions:Documents/notes.txt",
+          "delay": 25
+        },
+        {
+          "name": "15_folder_picker",
+          "args": "--dialog folder"
+        }
+      ]
+    }
+  }
+}

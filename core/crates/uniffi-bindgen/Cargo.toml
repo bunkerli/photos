@@ -1,0 +1,13 @@
+[package]
+name = "uniffi-bindgen"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# Outside scripts/coverage.sh's measure: its `main` only parses arguments and hands them to uniffi.
+[package.metadata.coverage]
+skip = true
+
+[dependencies]
+uniffi = { version = "=0.31.0", features = ["cli"] }

@@ -1,0 +1,35 @@
+[package]
+name = "bunkerli-keep"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "bunkerli_keep"
+
+[dependencies]
+bunkerli-app = { path = "../bunkerli-app" }
+bunkerli-core = { path = "../bunkerli-core" }
+bunkerli-wire = { path = "../bunkerli-wire" }
+bunkerli-store = { path = "../bunkerli-store" }
+bunkerli-client = { path = "../bunkerli-client" }
+bunkerli-crypto = { path = "../bunkerli-crypto" }
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+hex = "0.4"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "gif", "webp", "bmp"] }
+log = "0.4"
+quick-xml = "0.42"
+rusqlite = { version = "0.41.1", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.10"
+tokio = { version = "1", default-features = false, features = ["rt", "sync", "time", "macros"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "http2", "stream"] }
+tokio = { version = "1", default-features = false, features = ["rt", "rt-multi-thread", "sync", "time", "macros"] }
+
+[dev-dependencies]
+tempfile = "3"

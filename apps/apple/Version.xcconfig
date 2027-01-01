@@ -1,0 +1,4 @@
+// The apps' version, for the Xcode projects (through Signing.xcconfig) and make_app.sh (through
+// build_setting.sh). A release raises MARKETING_VERSION; CI sets CURRENT_PROJECT_VERSION per upload.
+MARKETING_VERSION = 0.1
+CURRENT_PROJECT_VERSION = 1

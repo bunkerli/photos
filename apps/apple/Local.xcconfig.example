@@ -1,0 +1,15 @@
+// Your Apple development team, for signing and for the App Group and Keychain group the apps
+// share. Copy to Local.xcconfig (not committed) and fill it in; team.sh and the Xcode projects
+// read it. Without it the scripts use the team of your Apple Development certificate.
+DEVELOPMENT_TEAM =
+
+// What the build carries. Left empty, as on GitHub, the apps have no face recognition and no
+// photo search (turning one on downloads its model from its publisher), no share links (they open in a web viewer that
+// is not published), and the sign-in screen always shows the server
+// field. YES turns a feature on; the default server is a host (https is assumed) or a full URL
+// written `http:/$()/host:port` (`//` starts a comment here). make_app.sh reads these through
+// build_setting.sh, where an environment variable of the same name takes precedence.
+BUNKERLI_FACE_RECOGNITION =
+BUNKERLI_SEMANTIC_SEARCH =
+BUNKERLI_SHARE_LINKS =
+BUNKERLI_DEFAULT_SERVER =

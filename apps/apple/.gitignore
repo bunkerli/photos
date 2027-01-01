@@ -1,0 +1,8 @@
+.build
+.swiftpm
+xcuserdata/
+Local.xcconfig
+# Built by build_kit.sh
+lib/*.xcframework
+Sources/BunkerliKit/bunkerli_api.swift
+Sources/bunkerli_apiFFI/include/

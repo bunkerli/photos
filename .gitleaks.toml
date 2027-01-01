@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Cross-implementation test vectors: fixed made-up keys and a test passphrase"
+paths = ['''core/crates/[^/]+/tests/fixtures/[^/]+_vectors\.json$''']

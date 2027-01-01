@@ -1,0 +1,5 @@
+# The bundled SQLite is built with memory management on, which puts every connection's page cache
+# under one process-wide mutex; with many threads doing index lookups that lock is the bottleneck.
+# Memory statistics take a global mutex on every allocation, so they are off as well.
+[env]
+LIBSQLITE3_FLAGS = "-USQLITE_ENABLE_MEMORY_MANAGEMENT -DSQLITE_DEFAULT_MEMSTATUS=0"

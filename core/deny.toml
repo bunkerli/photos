@@ -1,0 +1,41 @@
+# cargo-deny policy (`cargo deny check` in CI): licenses that let us ship under PolyForm Noncommercial (permissive, plus file-level MPL-2.0),
+# RustSec advisories, crates from crates.io only.
+[graph]
+all-features = true
+
+[advisories]
+yanked = "deny"
+ignore = [
+    { id = "RUSTSEC-2026-0374", reason = "basic-toml (unmaintained) comes with uniffi's binding generator, which only runs at build time" },
+    { id = "RUSTSEC-2026-0543", reason = "chrono (unmaintained, no known vulnerability) does the dates everywhere; replacing it is a change of its own" },
+]
+
+[licenses]
+confidence-threshold = 0.9
+private = { ignore = true }
+allow = [
+    "0BSD",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "CC0-1.0",
+    "CDLA-Permissive-2.0",
+    "ISC",
+    "MIT",
+    "MIT-0",
+    "MPL-2.0",
+    "Unicode-3.0",
+    "Unlicense",
+    "Zlib",
+]
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

@@ -1,0 +1,19 @@
+name: Assets
+description: Puts the files the build needs (scripts/assets.txt) in place, each from its publisher, cached by the manifest. The face and search models only for jobs that set BUNKERLI_FACE_RECOGNITION or BUNKERLI_SEMANTIC_SEARCH to YES.
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache@v4
+      with:
+        key: assets-${{ hashFiles('scripts/assets.txt', 'scripts/prepare-gazetteer.py') }}-faces-${{ env.BUNKERLI_FACE_RECOGNITION }}-search-${{ env.BUNKERLI_SEMANTIC_SEARCH }}
+        path: |
+          models
+          core/crates/bunkerli-photos/assets/gazetteer/cities.bin
+    - shell: bash
+      run: |
+        if [ "$BUNKERLI_SEMANTIC_SEARCH" = YES ] && [ ! -f models/semantic/image.onnx ]; then
+          python3 -m venv "$RUNNER_TEMP/onnx"
+          "$RUNNER_TEMP/onnx/bin/pip" install --quiet onnx
+          export BUNKERLI_PYTHON=$RUNNER_TEMP/onnx/bin/python
+        fi
+        scripts/fetch-assets.sh
